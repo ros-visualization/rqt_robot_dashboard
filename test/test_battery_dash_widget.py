@@ -36,6 +36,8 @@
 
 import unittest
 
+from unittest.mock import Mock
+
 from python_qt_binding.QtWidgets import QApplication
 
 from rqt_robot_dashboard.battery_dash_widget import BatteryDashWidget
@@ -51,8 +53,9 @@ class TestBatteryDashWidget(unittest.TestCase):
         unittest.TestCase.setUp(self)
         #self._item = TreenodeQstdItem(self._nodename, 0) # For unknown reason this
                                                        # stops operation.
- 
-        self._widget = BatteryDashWidget(None, self._WIDGET_NAME)  # Should have a context instead of None
+        self._app = QApplication.instance() or QApplication(['test', '-platform', 'offscreen']) # get exisiting instance or 
+                                                                                                # create headless one and keep it alive
+        self._widget = BatteryDashWidget(Mock(), self._WIDGET_NAME) # Mocking context
     def tearDown(self):
         #print 'Debug) in tearDown dict: {}'.format(self._widget.__dict__)
 
